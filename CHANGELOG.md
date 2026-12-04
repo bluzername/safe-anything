@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Code: `code.insecure-cookie` no longer flags `secure: false` with no cookie context
+  near it, so nodemailer's documented `secure: false` for STARTTLS on port 587 stays
+  quiet. `httpOnly: false` still always flags, since that key is cookie-only
+  (#286 by @bluzername).
 - Code: `code.weak-hash` now flags Go's `md5.Sum` and `sha1.Sum`, C#'s `MD5.Create()`,
   `SHA1.Create()`, `new MD5CryptoServiceProvider()` and `new SHA1Managed()` (namespace-qualified
   too), and Ruby's `Digest::MD5` and `Digest::SHA1`. `sha256.Sum256`, `SHA256.Create()` and
